@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Login Page{% endblock %}
+
+{% block content %}
+  <div class="container mt-5">
+    <!-- Row to center the form horizontally -->
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-6 col-lg-4">
+        <form class="card p-4 shadow-lg" method="post" enctype="multipart/form-data">
+          
+          <!-- CSRF Token should be inside the form -->
+          {% csrf_token %} 
+          
+          <h2 class="text-center mb-4">Login</h2>
+          <hr>
+
+          {% if messages %}
+            <div class="alert alert-primary" role="alert">
+              {% for message in messages %}
+                {{ message }}
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <!-- User Name -->
+          <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">User Name</label>
+            <input type="text" class="form-control" name="username" id="exampleInputEmail1" aria-describedby="emailHelp">
+            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+          </div>
+          
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="exampleInputPassword1" class="form-label">Password</label>
+            <input type="password" class="form-control" name="password" id="exampleInputPassword1">
+          </div>
+          
+          <!-- Remember Me -->
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="exampleCheck1">
+            <label class="form-check-label" for="exampleCheck1">Check me out</label>
+          </div>
+
+          <p> Don't have an account? <a href="/register/">Register</a></p>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-primary w-100">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
